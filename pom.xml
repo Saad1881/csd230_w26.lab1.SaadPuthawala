@@ -62,28 +62,39 @@
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-web</artifactId>
         </dependency>
+
         <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-thymeleaf</artifactId>
         </dependency>
-        <dependency>
+
+		<!-- OpenAPI / Swagger UI Support -->
+		<dependency>
+			<groupId>org.springdoc</groupId>
+			<artifactId>springdoc-openapi-starter-webmvc-ui</artifactId>
+			<version>2.2.0</version>
+		</dependency>
+
+
+
+		<dependency>
         <groupId>org.springframework.boot</groupId>
         <artifactId>spring-boot-starter-security</artifactId>
-    </dependency>
+    	</dependency>
     <!-- Thymeleaf Security Extras (for sec:authorize in HTML) -->
-    <dependency>
+    	<dependency>
         <groupId>org.thymeleaf.extras</groupId>
         <artifactId>thymeleaf-extras-springsecurity6</artifactId>
-    </dependency>
+    	</dependency>
 
     <!-- Security Test (Optional but good practice) -->
-    <dependency>
+    	<dependency>
         <groupId>org.springframework.security</groupId>
         <artifactId>spring-security-test</artifactId>
         <scope>test</scope>
-    </dependency>
+    	</dependency>
 
-    </dependencies>
+	</dependencies>
 
 	<build>
 		<plugins>
