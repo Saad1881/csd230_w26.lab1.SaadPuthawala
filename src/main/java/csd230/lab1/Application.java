@@ -7,7 +7,10 @@ import jakarta.transaction.Transactional;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
+import org.springframework.context.annotation.Bean;
 import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.web.servlet.config.annotation.CorsRegistry;
+import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
 
 import java.time.LocalDateTime;
 import java.util.List;
@@ -41,6 +44,7 @@ public class Application  implements CommandLineRunner {
     public static void main(String[] args) {
         SpringApplication.run(Application.class, args);
     }
+
 
     @Override
     @Transactional
@@ -94,15 +98,15 @@ public class Application  implements CommandLineRunner {
 
         List<ProductEntity> allProducts = productRepository.findAll();
         System.out.println("\n=== All Products ===");
-        for(ProductEntity p : allProducts) {
+        for (ProductEntity p : allProducts) {
             System.out.println(p.toString());
         }
 
         List<CartEntity> allCarts = cartRepository.findAll();
         System.out.println("\n=== All Carts with Products ===");
-        for(CartEntity c : allCarts) {
+        for (CartEntity c : allCarts) {
             System.out.println(c.toString());
-            for(ProductEntity p : c.getProducts()) {
+            for (ProductEntity p : c.getProducts()) {
                 System.out.println("  - " + p.toString());
             }
         }
@@ -155,7 +159,7 @@ public class Application  implements CommandLineRunner {
         allProducts = productRepository.findAll();
         System.out.println("\n=== All Products (Including Vehicles) ===");
         System.out.println("Total products in database: " + allProducts.size());
-        for(ProductEntity p : allProducts) {
+        for (ProductEntity p : allProducts) {
             String type = p.getClass().getSimpleName();
             System.out.println("  - " + type + ": " +
                     (p.getTitle() != null ? p.getTitle() : "No title") +
@@ -168,12 +172,23 @@ public class Application  implements CommandLineRunner {
             System.out.println("Cart ID: " + finalCart.getId());
             System.out.println("Total items in cart: " + finalCart.getProducts().size());
             System.out.println("\nItems in cart:");
-            for(ProductEntity p : finalCart.getProducts()) {
+            for (ProductEntity p : finalCart.getProducts()) {
                 String type = p.getClass().getSimpleName();
                 System.out.println("  - " + type + ": " +
                         (p.getTitle() != null ? p.getTitle() : "No title") +
                         " ($" + p.getPrice() + ")");
             }
         }
+    }
+
+    @Bean
+    public WebMvcConfigurer corsConfigurer() {
+        return new WebMvcConfigurer() {
+            @Override
+            public void addCorsMappings(CorsRegistry registry) {
+                // Allow access to all /api endpoints from any origin
+                registry.addMapping("/api/**").allowedOrigins("*");
+            }
+        };
     }
 }

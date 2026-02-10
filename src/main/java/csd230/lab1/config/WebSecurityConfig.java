@@ -29,8 +29,9 @@ public class WebSecurityConfig {
                     .requestMatchers(
                             "/v3/api-docs/**",
                             "/swagger-ui/**",
-                            "/swagger-ui.html"
+                            "/api/rest/**"
                     ).permitAll()
+
 
                 // 2. Admin only endpoints (CRUD operations on books)
                 .requestMatchers("/books/add", "/books/edit/**", "/books/delete/**").hasRole("ADMIN")
@@ -54,6 +55,7 @@ public class WebSecurityConfig {
 
         // Disable CSRF specifically for H2 Console
         http.csrf(csrf -> csrf.ignoringRequestMatchers("/h2-console/**"));
+
 
         return http.build();
     }
